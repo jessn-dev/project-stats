@@ -1,6 +1,6 @@
 # 📊 Project Stats Bot
 
-[![CI/CD Pipeline](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/stats.yml/badge.svg)](https://github.com/YOUR_USERNAME/YOUR_REPO/actions/workflows/stats.yml)
+[![CI/CD Pipeline](https://github.com/jessn-dev/project-stats/actions/workflows/stats.yml/badge.svg)](https://github.com/jessn-dev/project-stats/actions/workflows/stats.yml)
 [![Node.js Version](https://img.shields.io/badge/node-%3E%3D%2020.0.0-brightgreen)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
