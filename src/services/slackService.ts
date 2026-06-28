@@ -72,3 +72,22 @@ export const sendToSlack = async (webhookUrl: string, text: string): Promise<voi
 
   logger.info("Successfully sent message to Slack!");
 };
+
+export const sendAlertToSlack = async (webhookUrl: string, message: string): Promise<void> => {
+  if (!webhookUrl) {
+    logger.warn("No SLACK_ALERTS_WEBHOOK_URL provided. Simulated alert payload:");
+    logger.warn(message);
+    return;
+  }
+  logger.info("Sending alert to Slack...");
+  const res = await fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: message })
+  });
+
+  if (!res.ok) {
+    throw new Error(`Slack API error on alert: ${res.status} ${res.statusText}`);
+  }
+  logger.info("Successfully sent alert to Slack!");
+};

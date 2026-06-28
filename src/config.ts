@@ -1,5 +1,7 @@
 export interface AppConfig {
   slackWebhookUrl: string;
+  slackAlertsWebhookUrl: string;
+  linkedinTokenExpiresAt: string;
   npmPackages: string[];
   githubRepos: string[];
   githubUsername: string;
@@ -19,6 +21,8 @@ export const getConfig = (): AppConfig => {
 
   return {
     slackWebhookUrl: slackWebhookUrl || '',
+    slackAlertsWebhookUrl: process.env.SLACK_ALERTS_WEBHOOK_URL || '',
+    linkedinTokenExpiresAt: process.env.LINKEDIN_TOKEN_EXPIRES_AT || '',
     npmPackages: npmPackagesRaw ? npmPackagesRaw.split(',').map(p => p.trim()).filter(Boolean) : [],
     githubRepos: githubReposRaw ? githubReposRaw.split(',').map(p => p.trim()).filter(Boolean) : [],
     githubUsername,
