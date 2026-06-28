@@ -21,9 +21,15 @@ export const run = async () => {
     await sendToSlack(config.slackWebhookUrl, message);
 
     // Token Monitor Logic
-    const tokenHealth = checkTokenHealth(config.linkedinTokenExpiresAt);
-    if (tokenHealth.status === 'WARNING' || tokenHealth.status === 'EXPIRED') {
-      const alertMsg = `🚨 *URGENT: SMM-BOT LinkedIn Token expires in ${tokenHealth.daysRemaining} days!* 🚨\n\nPlease generate a new token immediately, or the automated marketing pipeline will break.`;
+    const liHealth = checkTokenHealth(config.linkedinTokenExpiresAt);
+    if (liHealth.status === 'WARNING' || liHealth.status === 'EXPIRED') {
+      const alertMsg = `🚨 *URGENT: SMM-BOT LinkedIn Token expires in ${liHealth.daysRemaining} days!* 🚨\n\nPlease generate a new token immediately, or the automated marketing pipeline will break.`;
+      await sendAlertToSlack(config.slackAlertsWebhookUrl, alertMsg);
+    }
+    
+    const fbHealth = checkTokenHealth(config.facebookTokenExpiresAt);
+    if (fbHealth.status === 'WARNING' || fbHealth.status === 'EXPIRED') {
+      const alertMsg = `🚨 *URGENT: SMM-BOT Facebook Token expires in ${fbHealth.daysRemaining} days!* 🚨\n\nPlease generate a new long-lived token immediately, or Facebook posting will fail.`;
       await sendAlertToSlack(config.slackAlertsWebhookUrl, alertMsg);
     }
     

@@ -33,9 +33,12 @@ jobs:
       - name: Run Stats Script
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-          NPM_PACKAGES: agenticscope
-          GITHUB_REPOS: jessn-dev/sprout
-          GITHUB_USERNAME: jessn-dev
+          SLACK_ALERTS_WEBHOOK_URL: ${{ secrets.SLACK_ALERTS_WEBHOOK_URL }}
+          NPM_PACKAGES: ${{ vars.NPM_PACKAGES }}
+          GITHUB_REPOS: ${{ vars.GH_REPOS }}
+          GITHUB_USERNAME: ${{ vars.GH_USERNAME }}
+          LINKEDIN_TOKEN_EXPIRES_AT: ${{ vars.LINKEDIN_TOKEN_EXPIRES_AT }}
+          FACEBOOK_TOKEN_EXPIRES_AT: ${{ vars.FACEBOOK_TOKEN_EXPIRES_AT }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: npm start

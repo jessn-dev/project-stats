@@ -1,6 +1,6 @@
 # 📊 Project Stats Bot
 
-[![CI/CD Pipeline](https://github.com/jessn-dev/project-stats/actions/workflows/stats.yml/badge.svg)](https://github.com/jessn-dev/project-stats/actions/workflows/stats.yml)
+p
 [![Node.js Version](https://img.shields.io/badge/node-%3E%3D%2020.0.0-brightgreen)](https://nodejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -65,16 +65,24 @@ This project is built with modern enterprise standards:
 
 ## ⚙️ Configuration
 
-Populate your `.env` file with the following variables:
+Populate your `.env` file (for local development) with the following variables. In production, these are split into **GitHub Secrets** and **GitHub Variables** for maximum maintainability.
 
+### GitHub Secrets (Encrypted)
 | Variable | Description | Example |
 | :--- | :--- | :--- |
-| `SLACK_WEBHOOK_URL` | **(Required)** The incoming webhook URL from your Slack App. | `https://hooks.slack.com/services/xxx` |
-| `NPM_PACKAGES` | Comma-separated list of NPM packages to track. | `agenticscope, express` |
-| `GITHUB_REPOS` | Comma-separated list of GitHub repositories to track release assets. | `jessn-dev/sprout` |
-| `GITHUB_USERNAME` | GitHub username to track profile views (requires komarev SVG badge). | `jessn-dev` |
+| `SLACK_WEBHOOK_URL` | **(Required)** The webhook URL for the main stats channel. | `https://hooks.slack.com/...` |
+| `SLACK_ALERTS_WEBHOOK_URL` | **(Required)** The webhook URL for urgent token expiration alerts. | `https://hooks.slack.com/...` |
 | `GEMINI_API_KEY` | *(Optional)* Google Gemini API Key for AI summary generation. | `AIza...` |
 | `GROQ_API_KEY` | *(Optional)* Groq API Key (Llama3) for AI summary generation. | `gsk_...` |
+
+### GitHub Variables (Plaintext)
+| Variable | Description | Example |
+| :--- | :--- | :--- |
+| `NPM_PACKAGES` | Comma-separated list of NPM packages to track. | `agenticscope, express` |
+| `GH_REPOS` | Comma-separated list of GitHub repositories to track release assets. | `jessn-dev/sprout` |
+| `GH_USERNAME` | GitHub username to track profile views. | `jessn-dev` |
+| `LINKEDIN_TOKEN_EXPIRES_AT` | The YYYY-MM-DD expiration date of the smm-bot LinkedIn token. | `2026-08-27` |
+| `FACEBOOK_TOKEN_EXPIRES_AT` | The YYYY-MM-DD expiration date of the smm-bot Facebook token. | `2026-08-27` |
 
 ---
 
@@ -103,12 +111,19 @@ This project uses **GitHub Actions** as a serverless execution environment. The 
 ### Setup Instructions:
 1. Push this code to your GitHub repository.
 2. Navigate to **Settings > Secrets and variables > Actions**.
-3. Create a **New repository secret**:
-   - **Name**: `SLACK_WEBHOOK_URL`
-   - **Value**: Your Slack Webhook URL.
-4. *(Optional)* Create another secret for `GEMINI_API_KEY` or `GROQ_API_KEY` to enable AI summaries.
+3. Under **Secrets**, add:
+   - `SLACK_WEBHOOK_URL`
+   - `SLACK_ALERTS_WEBHOOK_URL`
+   - `GEMINI_API_KEY` (Optional)
+   - `GROQ_API_KEY` (Optional)
+4. Under **Variables**, add:
+   - `NPM_PACKAGES`
+   - `GH_REPOS`
+   - `GH_USERNAME`
+   - `LINKEDIN_TOKEN_EXPIRES_AT` (Format: YYYY-MM-DD)
+   - `FACEBOOK_TOKEN_EXPIRES_AT` (Format: YYYY-MM-DD)
 
-*The Action will lint, test, build, and run the code daily.*
+*The Action will lint, test, build, and run the code daily, and alert you 5 days before any of your social media tokens expire.*
 
 ---
 

@@ -16,7 +16,7 @@ export const checkTokenHealth = (expirationDateStr: string): TokenHealth => {
 
   if (daysRemaining <= 0) {
     return { status: 'EXPIRED', daysRemaining };
-  } else if (daysRemaining <= 7) {
+  } else if (daysRemaining <= 5) {
     return { status: 'WARNING', daysRemaining };
   }
   
