@@ -4,7 +4,7 @@
   "description": "Daily stats bot for NPM and Brew packages",
   "main": "dist/index.js",
   "scripts": {
-    "start": "node --env-file=.env dist/index.js",
+    "start": "node --env-file-if-exists=.env dist/index.js",
     "build": "tsc",
     "lint": "eslint src/",
     "test": "jest"
